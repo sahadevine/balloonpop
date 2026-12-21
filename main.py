@@ -1,0 +1,75 @@
+from graphics import *
+import random
+import time
+
+# clears screen to start next scene
+def clear_screen(win):
+    for item in win.items[:]:
+        item.undraw()
+
+difficulties = {
+    "easy": {"speed":1.4, "growth": 0.002, "lives": 8, "seconds": 45},
+    "medium": {"speed":1.8, "growth": 0.004, "lives": 5, "seconds": 30},
+    "hard": {"speed":2.4, "growth": 0.006, "lives": 3, "seconds": 20}
+}
+
+def draw_box(win, x1, y1, x2, y2, fill, outline="black", width=1):
+    box = rectangle(point(x1, y1), point(x2, y2))
+    box.setFill(fill)
+    box.setOutline(outline)
+    box.setWidth(width)
+    box.draw(win)
+    return box
+
+
+def draw_circle(win, x, y, radius, fill, outline=None):
+    circle = Circle(point(x,y), radius)
+    circle.setFill(fill)
+    if outline is None:
+        circle.setOutline(fill)
+    else:
+        circle.setOutline(outline)
+    circle.draw(win)
+    return circle
+
+def draw_text(win, x, y, message, size=12, color="black", style="normal"):
+    text = Text(point(x,y), message)
+    text.setSize(size)
+    text.setTextColor(color)
+    text.setStyle(style)
+    text.draw(win)
+    return text
+
+def draw_button(win,x1,y1,x2,y2,label,fill)
+    draw_box(win, x1, y1, x2, y2, fill, "black", 2)
+    draw_text(win, (x1+x2)/2, (y1+y2)/2, label, 12, "black", "bold")
+    return (x1, y1, x2, y2)
+
+def inside(click, button):
+    x1, y1, x2, y2 = button
+    return x1 <= click.getX() <= x2 and y1<= click.getY() <=y2
+
+def draw_cloud(win, x, y):
+    draw_circle(win, x, y, 18, "white")
+    draw_circle(win, x+15, y-5, 22, "white")
+    draw_circle(win, x+30, y, 18, "white")
+
+def draw_house(win, x, wall_color, roof_color):
+    draw_box(win,  x, 260, x+70, 340, wall_color)
+    draw_box(win, x+52, 222, x+64, 250, "firebrick")
+
+    roof=Polygon(
+        Point(x-10, 260),
+        Point(x+36, 220),
+        Point(x+80, 260)
+    )
+    roof.setFill(roof_color)
+    roof.draw(win)
+
+    draw_box(win=in, x+28, 300, x+42, 340, "brown")
+    draw_circle(win, x+38, 320, 2, "gold")
+
+    for left in [x+10, x+45]:
+        draw_box(win, left, 285, left + 15, 300, "lightblue")
+        Line(Point(left + 7, 285), Point(left+7, 300)).draw(win)
+        Line(Point(left,292), Point(left + 15, 292)).draw(win)
