@@ -124,4 +124,27 @@ def game_background(win):
         color = random.choice(["red", "hotpink", "purple", "orange"])
         draw_flower(win, x, random.random.int(430, 470), color)
 
-    
+
+# picks the type of balloon and type
+def pick_balloon_type():
+    colors = [
+        "pink", "hotpink", "lightpink",
+        "plum", "lavender", "lightblue",
+        "paleturquoise"
+    ]
+    chance = random.randint(1,20)
+
+    if change <= 2:
+        return "white", "slow"
+    elif chance <= 4:
+        return "yellow", "bonus"
+    elif chance <=6:
+        return "black", "speed"
+    elif chance == 7:
+        return "red", "bomb"
+    elif chance == 8:
+        return "limegreen", "time"
+    elif chance == 9: 
+        return "gold", "life"
+    return random.choice(colors), "normal"
+
