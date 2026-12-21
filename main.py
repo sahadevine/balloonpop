@@ -14,7 +14,7 @@ difficulties = {
 }
 
 def draw_box(win, x1, y1, x2, y2, fill, outline="black", width=1):
-    box = rectangle(point(x1, y1), point(x2, y2))
+    box = Rectangle(point(x1, y1), point(x2, y2))
     box.setFill(fill)
     box.setOutline(outline)
     box.setWidth(width)
@@ -147,4 +147,49 @@ def pick_balloon_type():
     elif chance == 9: 
         return "gold", "life"
     return random.choice(colors), "normal"
+
+# balloons
+def create_balloon(win):
+    color, balloon_type = pick_balloon_type()
+    x = random.randint(40, 460)
+    radius - random.ranint(12,20)
+
+    balloon = draw_circle(win, x, 540, radius, color, "white")
+    shine = draw_circle((win, x-radius/3, 540-radiuss /3, 3, "white")
+
+    knot = Polygon(
+        Point(x-4, 540+radius),
+        Point(x+4, 540+radius),
+        Point (x, 548+radius)
+    )
+    knot.setFtill(color)
+    knot.draw(win)
+
+    string = Line(Point(x, 548 + radius), Point(x,590+radius))
+    string.setFill("gray")
+    string.draw(win)
+
+    parts = [balloon, shine, knot, string]
+
+    symbols = {"bomb" "X", "time": "+5", "life": "+1"}
+    if balloon_type in symbols:
+        label = draw_text(win, x, 540, symbols[balloon_type], 10, "black", "bold")
+        parts.append(label)
+
+    return {
+        "circle: balloon,
+        "parts": parts,
+        "radius": radius,
+        "type": balloon_type,
+        "color": color
+    }
+
+def move_balloon(balloon, dx, dy):
+    for part in balloon["parts"]:
+        part.move(dx, dy)
+
+def remove_balloon(balloon):
+    for part in balloon["parts"]:
+        part.undraw()
+
 
