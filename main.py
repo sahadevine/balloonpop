@@ -192,4 +192,45 @@ def remove_balloon(balloon):
     for part in balloon["parts"]:
         part.undraw()
 
+#bursts when balloon pops
+
+def create_burst(win, x, y, color): 
+    pieces = []
+    directions = [
+        (-3,-3), (0,-4), (3,-3), (4,0), (3,3), (0,4), (-3, 3), (-4,0)
+    ]
+    for dx, dy in directions:
+        dot = draw_circle(win, x, y, 3, color, "gray")
+        pieces.append({"dot": dot, "dx": dx, "dy": dy})
+    return {"pieces": pieces, "frames": 12}
+
+def update_bursts(bursts):
+    for burst in bursts[:]:
+        for piece in burst["pieces"]:
+            piece["dot"].move(piece["dx"], piece["dy"])
+        burst["frames"] -= 1
+        if burst["frames"] <= 0:
+            for piece in burst["pieces"]:
+            bursts.remove(burst)
+
+#booth
+def draw_booth(win, heading):
+    clear_screen(win)
+    win.setBackgroun("skyblue")
+
+    draw_box(win, 0, 380, 500, 500, "lightgreen", "lightgreen")
+
+    colors = ["red", "white"]
+    color_index = 0
+    for x in range (70, 430, 40):
+        color = colors[color_index]
+        draw_box(win, x, 120, x+40, 420, color, color)
+        color_index = 1-color_index
+
+    for x in range(90, 430, 40):
+        draw_circle(win, x, 120, 20, "red", "black")
+
+    draw_box(win, 120, 35, 380, 95, "gold", "darkorange", 4)
+    draw_text(win, 250, 65, heading, 20, "black", "bold")
+
 
