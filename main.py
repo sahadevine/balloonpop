@@ -258,4 +258,66 @@ def menu_screen(win):
         if inside(click, leave):
             return "quit"
 
-        
+def instructions_screen(win):
+    draw_booth(win, "HOW TO PLAY")
+    draw_box(win, 110, 150, 390, 400, "cornsilk", "brown", 3)
+
+    rows = [
+        ("pink", "normal = 1 point"),
+        ("yellow", "bonus = 5 points"),
+        ("white", "slows balloons down"),
+        ("black", "speeds balloons up"),
+        ("limegreen", "adds 5 seconds"),
+        ("gold", "adds 1 life"),
+        ("red", "bomb!!!!!! do not pop")
+    ]
+    y=170
+    for coor, meaning in rows:
+        draw_circle(win, 140, y, 9, color, "black")
+        draw_text(win, 260, y, meaning, 11)
+        y += 27
+
+    draw_text(win, 250, 362, "escaped balloons lose a life", 11, "red")
+    draw_text(win, 250, 385, "press p to pause", 11, "blue")
+
+    back = draw_button(win, 180, 430, 320, 470, "BACK", "pink")
+    while True:
+        if inside(win.getMouse(), back):
+            return 
+
+    def difficulty_screen(win):
+        draw_booth(win, "PICK A LEVEL")
+        draw_box(win, 130, 160, 370, 400, "mistyrose", "black", 2)
+
+        easy = draw_button(win, 170, 190, 330, 235, "EASY", "lightgreen")
+        medium = draw_button(win, 170, 260, 330, 305, "MEDIUM", "khaki")
+        hard = draw_button(win, 170, 330, 330, 375, "HARD", "salmon")
+
+        while True:
+            click = win.getMouse()
+            if inside(click, easy):
+                return "easy"
+            if inside(click, medium):
+                return "medium"
+            if inside(click, hard):
+                return "hard"
+
+def countdown(win):
+    for word in ["3", "2", "1", "POP!"]:
+        message = draw_text(win, 250, 180, word, 36, "red", "bold")
+        time.sleep(0.6)
+        message.undraw()
+
+def pause_game(win):
+    box = draw_box(win, 130, 190, 370, 280, "white", "black", 3)
+    title = draw_text(win, 250, 220, "PAUSED", 20, "black", "bold")
+    hint = draw_text(win, 250, 255, "press p to resume the game!")
+
+    started = time.time()
+    while win.getKey() != "p":
+        pass
+
+    for item in [box, title, hint]:
+        item.undraw()
+    win.checkMouse()
+    return time.time() - started
