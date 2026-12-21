@@ -321,3 +321,121 @@ def pause_game(win):
         item.undraw()
     win.checkMouse()
     return time.time() - started
+
+#main game
+def game_scene(win, level):
+    clear_screen(win)
+    game_backgroun(win)
+
+    settings = DIFFICULTIES[level]
+    speed = settings["speed"]
+    lives = settings["lives"]
+    time_limit = settings["seconds"]
+
+    stats = {"score": 0, "popped":0, "missed": 0, "clicks": 0, "best_combo":0}
+    combo = 0
+    balloons = []
+    bursts = []
+
+    draw_box(win, 5, 5, 495, 40, "white", "gray")
+    score_text = draw_text(win, 60, 22, "")
+    lives_text = draw_text(win, 180, 22, "")
+    combo_text = draw_text(win, 310, 22, "")
+    timer_text = draw_text(win, 435, 22, "")
+
+    countdown(win)
+    win.checkMouse()
+    win.checkKey()
+
+    start_time = time.time()
+    last_spawn = time.time()
+    spawn_wait = 0.5
+
+    while True:
+        now = time.time()
+        time_left = time_limit - (now - start_time)
+
+        if time_left <=0 or lives <= 0:
+            break
+
+        score_text.setText("score: " + str(stats["score"]))
+        lives_text.setText("lives: " + str(lives))
+        combo_text.setText("combo: " + str(combo))
+        timer_text.setText("time: " + str(int(time_left)))
+
+        if now - last_spawn > spawn_wait:
+            for _ in range(random.randint(1, 2)):
+                balloons.append(create_balloon(win))
+            last_spawn = now
+            spawn_wait = random.uniform(0.5, 1.0)
+
+
+
+        speed += settings["growth"]
+
+        for b in balloons[:]:
+            move_balloon(b, 0, -speed)
+
+            if b["circle"].getCenter().getY()<40:
+                remove_balloon(b)
+                balloons.remove(b)
+                if b["type"] != "bomb":
+                    lives -=1
+                    stats["missed"] += 1
+                    combo = 0
+
+        click = win.checkMouse()
+
+        if click:
+            stats["clicks"] += 1
+            hit = False
+
+            for b in reversed(balloons[:]):
+            c = b["circle"].getCenter()
+            dx = click.getX() - c.getX()
+            dy = click.getY() - c.getY()
+
+            if (dx**2 + dy**2)** 0.5 <= b["radius"]:
+                hit = True
+                remove_balloon(b)
+                balloons.remove(b)
+                bursts.append(create_burst(win, c.getX(), c.getY(), b["color"]))
+                hit = True
+
+                if b["type"] == "bomb":
+                    lives -= 1
+                    combo = 0
+                    break
+
+                combo += 1
+                stats["popped"] += 1
+                stats["best_combo"] = max(stats["best_combo"], combo)
+                stats["score"] +=1 + combo//5
+
+                if b["type"] == "bonus":
+                    stats["score"] += 4
+                elif b["type"] == "speed":
+                    speed += 0.4
+                elif b["type"] == "slow":
+                    speed = max(1.2, speed-0.7)
+                elif b["type"] == "time":
+                    time_limit += 5
+                elif b["type"] == "life"::
+                    lives += 1
+                break
+            if not hit:
+                combo = 0
+
+        update_bursts(bursts)
+
+
+        if win.checkKey() =="p":
+            paused_for = pause_game(win)
+            start_time += paused_for
+            last_spawn += paused_for
+
+        time.sleep(0.015)
+
+    return stats
+
+#rank based on score
