@@ -234,3 +234,28 @@ def draw_booth(win, heading):
     draw_text(win, 250, 65, heading, 20, "black", "bold")
 
 
+#home screen
+
+def menu_screen(win):
+    draw_booth(win, "BALLOON POP!")
+
+    draw_box(win, 120, 160, 370, 400, "mistyrose", "black", 2)
+    draw_text(win, 250, 185, "WELCOME!", 16, "red", "bold")
+
+    play = draw_button(win, 170, 210, 330, 245, "PLAY", "lightyellow")
+    how = draw_button(win, 170, 255, 330, 290, "HOW TO PLAY", "lightblue")
+    scores = draw_button(win, 170, 300, 330, 335, "HIGH SCORES", "plum")
+    leave = draw_button(win, 170, 345, 330, 380,"QUIT", "lightpink")
+
+    while True:
+        click = win.getMouse()
+        if inside(click, play):
+            return "play"
+        if inside(click, how):
+            return "how"
+        if inside(click, scores):
+            return "scores"
+        if inside(click, leave):
+            return "quit"
+
+        
