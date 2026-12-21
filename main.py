@@ -73,3 +73,55 @@ def draw_house(win, x, wall_color, roof_color):
         draw_box(win, left, 285, left + 15, 300, "lightblue")
         Line(Point(left + 7, 285), Point(left+7, 300)).draw(win)
         Line(Point(left,292), Point(left + 15, 292)).draw(win)
+
+def draw_tree(win, x):
+    draw_box(win, x-5, 370, x+5, 410, "saddlebrown", "saddlebrown")
+    draw_circle(win, x, 360, 20, "forestgreen")
+    draw_circle(win, x-14, 372, 14, "forestgreen")
+    draw_circle(win, x+14, 372, 14, "forestgreen")
+
+
+def draw_flower(win, x, y, color):
+    Line(point(x,y), point(x,y+14)).draw(win)
+    for dx, dy in [(-4,0), (4,0), (0,-4), (0,4)]:
+        draw_circle(win, x + dx, y + dy, 4, color)
+    draw_circle(win, x, y, 3, "yellow")
+
+def draw_fence(win,y):
+    draw_box(win, 0, y+8, 500, y+13, "white", "gray")
+    for x in range(5,500,25):
+        draw_box(win, x, y, x+8, y+30, "white", "gray")
+
+
+#neighborhood background
+def game_background(win):
+    win.setBackground("lightcyan")
+    #grass
+    draw_box(win, 0, 340, 500, 500, "lightgreen", "lightgreen")
+    #sun
+    draw_circle(win, 430, 80, 35, "yellow")
+
+    #clouds
+    for x in [80, 200, 320]:
+        draw_cloud(win, x, 90)
+
+    #houses
+    houses = [
+        (60, "peachpuff","lightpink")
+        (170, "lavender", "plum")
+        (280, "lightyellow", "salmon")
+        (390,  "mistyrose", "lightblue")
+    ]
+    for x, wall, roof in houses:
+        draw_house(win, x, wall, roof)
+
+    draw_fence(win,  345)
+
+    for x in [40, 250, 460]:
+        draw_tree(win, x)
+
+    for x in range(90, 430, 40):
+        color = random.choice(["red", "hotpink", "purple", "orange"])
+        draw_flower(win, x, random.random.int(430, 470), color)
+
+    
