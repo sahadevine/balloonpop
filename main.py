@@ -245,7 +245,7 @@ def menu_screen(win):
     draw_text(win, 250, 185, "WELCOME!", 16, "red", "bold")
 
     play = draw_button(win, 170, 210, 330, 245, "PLAY", "lightyellow")
-    how = draw_button(win, 170, 255, 330, 290, "HOW TO PLAY", "lightblue")
+    how = draw_button(win, 170, 255, 330, 290, "HOW TO PLAY", "coral")
     leave = draw_button(win, 170, 345, 330, 380,"QUIT", "lightpink")
 
     while True:
@@ -514,7 +514,7 @@ def ending_screen(win, stats, name, level):
 
 #main function
 def main():
-    name = input("enter name: ")
+    name = input("Enter your name:")
     win = GraphWin("balloon pop", 500, 500)
 
     while True:
