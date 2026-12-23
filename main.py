@@ -7,7 +7,7 @@ def clear_screen(win):
     for item in win.items[:]:
         item.undraw()
 
-difficulties = {
+DIFFICULTIES = {
     "easy": {"speed":1.4, "growth": 0.002, "lives": 8, "seconds": 45},
     "medium": {"speed":1.8, "growth": 0.004, "lives": 5, "seconds": 30},
     "hard": {"speed":2.4, "growth": 0.006, "lives": 3, "seconds": 20}
@@ -38,9 +38,10 @@ def draw_text(win, x, y, message, size=12, color="black", style="normal"):
     text.setTextColor(color)
     text.setStyle(style)
     text.draw(win)
+                    
     return text
 
-def draw_button(win,x1,y1,x2,y2,label,fill)
+def draw_button(win, x1, y1, x2, y2, label, fill):
     draw_box(win, x1, y1, x2, y2, fill, "black", 2)
     draw_text(win, (x1+x2)/2, (y1+y2)/2, label, 12, "black", "bold")
     return (x1, y1, x2, y2)
@@ -66,7 +67,7 @@ def draw_house(win, x, wall_color, roof_color):
     roof.setFill(roof_color)
     roof.draw(win)
 
-    draw_box(win=in, x+28, 300, x+42, 340, "brown")
+    draw_box(win, x+28, 300, x+42, 340, "brown")
     draw_circle(win, x+38, 320, 2, "gold")
 
     for left in [x+10, x+45]:
@@ -107,9 +108,9 @@ def game_background(win):
 
     #houses
     houses = [
-        (60, "peachpuff","lightpink")
-        (170, "lavender", "plum")
-        (280, "lightyellow", "salmon")
+        (60, "peachpuff","lightpink"),
+        (170, "lavender", "plum"),
+        (280, "lightyellow", "salmon"),
         (390,  "mistyrose", "lightblue")
     ]
     for x, wall, roof in houses:
@@ -122,7 +123,7 @@ def game_background(win):
 
     for x in range(90, 430, 40):
         color = random.choice(["red", "hotpink", "purple", "orange"])
-        draw_flower(win, x, random.random.int(430, 470), color)
+        draw_flower(win, x, random.randint(430, 470), color)
 
 
 # picks the type of balloon and type
@@ -134,7 +135,7 @@ def pick_balloon_type():
     ]
     chance = random.randint(1,20)
 
-    if change <= 2:
+    if chance <= 2:
         return "white", "slow"
     elif chance <= 4:
         return "yellow", "bonus"
@@ -152,17 +153,17 @@ def pick_balloon_type():
 def create_balloon(win):
     color, balloon_type = pick_balloon_type()
     x = random.randint(40, 460)
-    radius - random.ranint(12,20)
+    radius = random.randint(12,20)
 
     balloon = draw_circle(win, x, 540, radius, color, "white")
-    shine = draw_circle((win, x-radius/3, 540-radius /3, 3, "white")
+    shine = draw_circle(win, x-radius/3, 540-radius /3, 3, "white")
 
     knot = Polygon(
         Point(x-4, 540+radius),
         Point(x+4, 540+radius),
         Point (x, 548+radius)
     )
-    knot.setFtill(color)
+    knot.setFill(color)
     knot.draw(win)
 
     string = Line(Point(x, 548 + radius), Point(x,590+radius))
@@ -171,13 +172,13 @@ def create_balloon(win):
 
     parts = [balloon, shine, knot, string]
 
-    symbols = {"bomb" "X", "time": "+5", "life": "+1"}
+    symbols = {"bomb": "X", "time": "+5", "life": "+1"}
     if balloon_type in symbols:
         label = draw_text(win, x, 540, symbols[balloon_type], 10, "black", "bold")
         parts.append(label)
 
     return {
-        "circle: balloon,
+        "circle": balloon,
         "parts": parts,
         "radius": radius,
         "type": balloon_type,
@@ -211,12 +212,13 @@ def update_bursts(bursts):
         burst["frames"] -= 1
         if burst["frames"] <= 0:
             for piece in burst["pieces"]:
+                piece["dot"].undraw()
             bursts.remove(burst)
 
 #booth
 def draw_booth(win, heading):
     clear_screen(win)
-    win.setBackgroun("skyblue")
+    win.setBackground("skyblue")
 
     draw_box(win, 0, 380, 500, 500, "lightgreen", "lightgreen")
 
@@ -244,7 +246,6 @@ def menu_screen(win):
 
     play = draw_button(win, 170, 210, 330, 245, "PLAY", "lightyellow")
     how = draw_button(win, 170, 255, 330, 290, "HOW TO PLAY", "lightblue")
-    scores = draw_button(win, 170, 300, 330, 335, "HIGH SCORES", "plum")
     leave = draw_button(win, 170, 345, 330, 380,"QUIT", "lightpink")
 
     while True:
@@ -253,8 +254,6 @@ def menu_screen(win):
             return "play"
         if inside(click, how):
             return "how"
-        if inside(click, scores):
-            return "scores"
         if inside(click, leave):
             return "quit"
 
@@ -272,7 +271,7 @@ def instructions_screen(win):
         ("red", "bomb!!!!!! do not pop")
     ]
     y=170
-    for coor, meaning in rows:
+    for color, meaning in rows:
         draw_circle(win, 140, y, 9, color, "black")
         draw_text(win, 260, y, meaning, 11)
         y += 27
@@ -285,22 +284,22 @@ def instructions_screen(win):
         if inside(win.getMouse(), back):
             return 
 
-    def difficulty_screen(win):
-        draw_booth(win, "PICK A LEVEL")
-        draw_box(win, 130, 160, 370, 400, "mistyrose", "black", 2)
+def difficulty_screen(win):
+    draw_booth(win, "PICK A LEVEL")
+    draw_box(win, 130, 160, 370, 400, "mistyrose", "black", 2)
 
-        easy = draw_button(win, 170, 190, 330, 235, "EASY", "lightgreen")
-        medium = draw_button(win, 170, 260, 330, 305, "MEDIUM", "khaki")
-        hard = draw_button(win, 170, 330, 330, 375, "HARD", "salmon")
+    easy = draw_button(win, 170, 190, 330, 235, "EASY", "lightgreen")
+    medium = draw_button(win, 170, 260, 330, 305, "MEDIUM", "khaki")
+    hard = draw_button(win, 170, 330, 330, 375, "HARD", "salmon")
 
-        while True:
-            click = win.getMouse()
-            if inside(click, easy):
-                return "easy"
-            if inside(click, medium):
-                return "medium"
-            if inside(click, hard):
-                return "hard"
+    while True:
+        click = win.getMouse()
+        if inside(click, easy):
+            return "easy"
+        if inside(click, medium):
+            return "medium"
+        if inside(click, hard):
+            return "hard"
 
 def countdown(win):
     for word in ["3", "2", "1", "POP!"]:
@@ -325,7 +324,7 @@ def pause_game(win):
 #main game
 def game_scene(win, level):
     clear_screen(win)
-    game_backgroun(win)
+    game_background(win)
 
     settings = DIFFICULTIES[level]
     speed = settings["speed"]
@@ -391,38 +390,38 @@ def game_scene(win, level):
             hit = False
 
             for b in reversed(balloons[:]):
-            c = b["circle"].getCenter()
-            dx = click.getX() - c.getX()
-            dy = click.getY() - c.getY()
+                c = b["circle"].getCenter()
+                dx = click.getX() - c.getX()
+                dy = click.getY() - c.getY()
 
-            if (dx**2 + dy**2)** 0.5 <= b["radius"]:
-                hit = True
-                remove_balloon(b)
-                balloons.remove(b)
-                bursts.append(create_burst(win, c.getX(), c.getY(), b["color"]))
-                hit = True
+                if (dx**2 + dy**2)** 0.5 <= b["radius"]:
+                    hit = True
+                    remove_balloon(b)
+                    balloons.remove(b)
+                    bursts.append(create_burst(win, c.getX(), c.getY(), b["color"]))
+                    hit = True
 
-                if b["type"] == "bomb":
-                    lives -= 1
-                    combo = 0
+                    if b["type"] == "bomb":
+                        lives -= 1
+                        combo = 0
+                        break
+
+                    combo += 1
+                    stats["popped"] += 1
+                    stats["best_combo"] = max(stats["best_combo"], combo)
+                    stats["score"] +=1 + combo//5
+
+                    if b["type"] == "bonus":
+                        stats["score"] += 4
+                    elif b["type"] == "speed":
+                        speed += 0.4
+                    elif b["type"] == "slow":
+                        speed = max(1.2, speed-0.7)
+                    elif b["type"] == "time":
+                        time_limit += 5
+                    elif b["type"] == "life":
+                        lives += 1
                     break
-
-                combo += 1
-                stats["popped"] += 1
-                stats["best_combo"] = max(stats["best_combo"], combo)
-                stats["score"] +=1 + combo//5
-
-                if b["type"] == "bonus":
-                    stats["score"] += 4
-                elif b["type"] == "speed":
-                    speed += 0.4
-                elif b["type"] == "slow":
-                    speed = max(1.2, speed-0.7)
-                elif b["type"] == "time":
-                    time_limit += 5
-                elif b["type"] == "life"::
-                    lives += 1
-                break
             if not hit:
                 combo = 0
 
@@ -439,3 +438,100 @@ def game_scene(win, level):
     return stats
 
 #rank based on score
+
+def get_rank(score):
+    if score >= 60:
+        return "balloon master!!"
+    elif score >= 40:
+        return "you're a star!"
+    elif score >= 20:
+        return "carnival pro"
+    else:
+        return "rookie"
+
+def get_accuracy(stats):
+    if stats["clicks"] == 0:
+        return 0
+    return round(stats["popped"]/stats["clicks"] * 100)
+
+def confetti_show(win):
+    confetti = []
+    for _ in range(40):
+        x = random.randint(20, 480)
+        y = random.randint(-300,0)
+        color = random.choice(["red", "blue", "green", "purple", "orange"])
+        confetti.append(draw_circle(win, x, y, 4, color))
+
+#confetti animation
+    for _ in range(120):
+        for piece in confetti:
+            piece.move(0,5)
+        time.sleep(0.02)
+
+    for piece in confetti:
+        piece.undraw()
+
+
+#end screen
+def ending_screen(win, stats, name, level):
+    clear_screen(win)
+    win.setBackground("lightyellow")
+
+    for y in range(60,400,80):
+        for x in [40,460]:
+            color = random.choice(["pink", "lightblue", "plum", "lightgreen"])
+            draw_circle(win, x, y,20, color, "black")
+            Line(Point(x, y+20), Point(x, y+50)).draw(win)
+
+
+    draw_text(win, 250, 60, f"{name} scored {stats['score']}!", 20, "black", "bold")
+    draw_text(win, 250, 95, get_rank(stats["score"]), 16, "red", "bold")
+
+    draw_box(win, 110, 120, 390, 330, "white", "black", 2)
+    lines =[
+        "level: " + level,
+        "balloons popped: " + str(stats["popped"]),
+        "balloons missed: " + str(stats["missed"]),
+        "best combo: " + str(stats["best_combo"])
+    ]
+    y=150
+    for line in lines:
+        draw_text(win, 250, y, line)
+        y += 38
+
+    confetti_show(win)
+
+    replay = draw_button(win, 160, 390, 340, 430, "play again", "lightgreen")
+    leave = draw_button(win, 160, 445, 340, 485, "main menu", "lightpink")
+    win.checkMouse()
+
+    while True:
+        click = win.getMouse()
+        if inside(click, replay):
+            return "play"
+        if inside (click, leave):
+            return "menu"
+
+#main function
+def main():
+    name = input("enter name: ")
+    win = GraphWin("balloon pop", 500, 500)
+
+    while True:
+        choice = menu_screen(win)
+
+        if choice == "quit":
+            break
+        elif choice == "how":
+            instructions_screen(win)
+        else:
+            level = difficulty_screen(win)
+            again = "play"
+            while again == "play":
+                stats = game_scene(win, level)
+                again = ending_screen(win, stats, name, level)
+
+    win.close()
+
+
+main()
