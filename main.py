@@ -14,17 +14,17 @@ difficulties = {
 }
 
 def draw_box(win, x1, y1, x2, y2, fill, outline="black", width=1):
-    box = Rectangle(point(x1, y1), point(x2, y2))
-    box.setFill(fill)
-    box.setOutline(outline)
-    box.setWidth(width)
-    box.draw(win)
+    box = Rectangle(Point(x1, y1), Point(x2, y2))
+    box.setFill(fill);
+    box.setOutline(outline);
+    box.setWidth(width);
+    box.draw(win);
     return box
 
 
 def draw_circle(win, x, y, radius, fill, outline=None):
-    circle = Circle(point(x,y), radius)
-    circle.setFill(fill)
+    circle = Circle(Point(x,y), radius);
+    circle.setFill(fill);
     if outline is None:
         circle.setOutline(fill)
     else:
@@ -33,7 +33,7 @@ def draw_circle(win, x, y, radius, fill, outline=None):
     return circle
 
 def draw_text(win, x, y, message, size=12, color="black", style="normal"):
-    text = Text(point(x,y), message)
+    text = Text(Point(x,y), message)
     text.setSize(size)
     text.setTextColor(color)
     text.setStyle(style)
@@ -82,7 +82,7 @@ def draw_tree(win, x):
 
 
 def draw_flower(win, x, y, color):
-    Line(point(x,y), point(x,y+14)).draw(win)
+    Line(Point(x,y), Point(x,y+14)).draw(win)
     for dx, dy in [(-4,0), (4,0), (0,-4), (0,4)]:
         draw_circle(win, x + dx, y + dy, 4, color)
     draw_circle(win, x, y, 3, "yellow")
@@ -155,7 +155,7 @@ def create_balloon(win):
     radius - random.ranint(12,20)
 
     balloon = draw_circle(win, x, 540, radius, color, "white")
-    shine = draw_circle((win, x-radius/3, 540-radiuss /3, 3, "white")
+    shine = draw_circle((win, x-radius/3, 540-radius /3, 3, "white")
 
     knot = Polygon(
         Point(x-4, 540+radius),
