@@ -1,6 +1,7 @@
 # balloonpop
 A carnival-style balloon popping game made with Python and the `graphics.py` library.
-<img width="498" height="524" alt="image" src="https://github.com/user-attachments/assets/6fe3f648-cc64-4c6c-8441-104453a83de9" />
+<img width="498" height="524" alt="image" src="https://github.com/user-attachments/assets/6fe3f648-cc64-4c6c-8441-104453a83de9" /> <br> </br>
+
 Balloons float up the screen over a neighborhood background. Click them to pop them before they escape. Every balloon that gets away costs you a life, so pick a level and see how high you can score.
 ## to play:
 You need Python 3 and John Zelle's `graphics.py` library.
